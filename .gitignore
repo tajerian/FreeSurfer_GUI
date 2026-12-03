@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+temp/settings.json
+temp/jobs/
+temp/install_*.sh
+temp/ENV.txt
+temp/*.sh

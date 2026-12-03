@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="fsgui-token" content="{{TOKEN}}">
+  <meta name="fsgui-version" content="{{VERSION}}">
+  <title>FreeSurfer GUI</title>
+  <link rel="icon" href="/graphics/freeview.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script>
+    try {
+      var t = localStorage.getItem("fsgui.theme") || "system";
+      var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav" aria-label="Sections">
+      <div class="brand">
+        <img src="/graphics/logo.png" alt="">
+        <div>
+          <div class="brand-name">FreeSurfer GUI</div>
+          <div class="brand-ver">version {{VERSION}}</div>
+        </div>
+      </div>
+      <ul class="nav-list" id="nav"></ul>
+      <div class="nav-foot">
+        <label>Appearance
+          <select id="theme">
+            <option value="system">Match system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <span>Section colors are from FreeSurfer's color lookup table.</span>
+      </div>
+    </nav>
+    <main class="main" id="main"></main>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2em">FreeSurfer GUI needs JavaScript enabled.</p></noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
